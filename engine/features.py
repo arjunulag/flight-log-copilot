@@ -57,7 +57,7 @@ CHANNELS += [
     ("pwr.sag_peak", "power", "% of V"),
     ("gnss.eph", "navigation", "m"),
     ("gnss.epv", "navigation", "m"),
-    ("gnss.sat_deficit", "navigation", "sats below 10"),
+    ("gnss.sat_deficit", "navigation", "satellites short of 10 (10 = none)"),
     ("gnss.dropout", "navigation", "s without GNSS data"),
     ("ekf.vel_ratio", "navigation", "test ratio"),
     ("ekf.pos_ratio", "navigation", "test ratio"),
