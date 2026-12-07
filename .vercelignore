@@ -1,0 +1,8 @@
+# The website needs none of these; the engine is deployed separately (scripts/deploy-engine.sh).
+/data/
+/.engine-deploy/
+/engine/
+/node_modules/
+/.next/
+.env*
+!.env.example

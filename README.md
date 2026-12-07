@@ -65,6 +65,13 @@ npm run engine                # terminal 1
 npm run dev                   # terminal 2 → http://localhost:3000
 ```
 
+### Deploying to Vercel
+
+The deployment is two Vercel projects:
+
+- **Engine.** Run `bash scripts/deploy-engine.sh`. It bundles the engine code, the extracted flight data and the prebuilt index into the `flight-log-engine` project. The data isn't in git, so it's deployed from a machine that has fetched it. Re-run the script only when the Python changes.
+- **Website.** This repo, imported as a Next.js project. Set `FLIGHT_ENGINE_URL` to the engine's URL, and set `ANTHROPIC_API_KEY` to enable the chat. Without the key, the dashboard still works and the chat says it isn't configured.
+
 ## Data and privacy
 
 All logs are public PX4 Flight Review uploads. The repo stores only flight IDs, and each flight links back to its source page. The extractor never reads GPS latitude or longitude, so paths are drawn only in each flight's local frame.

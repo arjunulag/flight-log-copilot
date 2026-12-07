@@ -78,8 +78,11 @@ class FleetEngine:
         Xs = [w.X for w in self.windows.values() if len(w.t) >= 20]
         self.model = SignatureModel.fit(np.vstack(Xs), seed=0, flights=Xs)
         self.detector = ChannelZDetector().fit(Xs)
-        cache.write_bytes(pickle.dumps({"version": CACHE_VERSION, "names": names, "windows": self.windows,
-                                        "model": self.model, "detector": self.detector}))
+        try:
+            cache.write_bytes(pickle.dumps({"version": CACHE_VERSION, "names": names, "windows": self.windows,
+                                            "model": self.model, "detector": self.detector}))
+        except OSError as e:  # read-only filesystem (e.g. a serverless deployment)
+            print(f"could not write {cache}: {e}")
 
     def _index(self) -> None:
         K = len(self.model.W)

@@ -273,6 +273,14 @@ Tool use: call one tool at a time and wait for its result. The chat already show
 /no_think`;
 
 export async function POST(req: Request) {
+  // A hosted deployment cannot reach a local Ollama server, so without a key there is no model.
+  if (process.env.VERCEL && !process.env.ANTHROPIC_API_KEY && !process.env.COPILOT_MODEL) {
+    return new Response(
+      "Chat is not enabled on this deployment (it needs an Anthropic API key). The dashboard works fully; " +
+        "to try the copilot, run the project locally with a free local model (see the README).",
+      { status: 503, headers: { "content-type": "text/plain" } },
+    );
+  }
   const { messages, dashboard }: { messages: UIMessage[]; dashboard?: unknown } = await req.json();
   const { model, local } = pickModel();
   const result = streamText({
