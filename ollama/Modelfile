@@ -1,0 +1,5 @@
+FROM qwen3:4b
+# Local, free model for the copilot. Tool results sent to the model are compact
+# summaries (the chat cards fetch the full data themselves), so 8K is enough.
+PARAMETER num_ctx 8192
+PARAMETER temperature 0.3

@@ -1,0 +1,250 @@
+{
+ "n_flights": 51,
+ "k": 10,
+ "log_transform": true,
+ "aggregation": "max",
+ "k_selection": [
+  {
+   "k": 3,
+   "stability": 0.9997017392437745,
+   "rel_error": 0.545237649630619
+  },
+  {
+   "k": 4,
+   "stability": 0.997239104594708,
+   "rel_error": 0.5187197121334051
+  },
+  {
+   "k": 5,
+   "stability": 0.9968472646859512,
+   "rel_error": 0.4963615241438495
+  },
+  {
+   "k": 6,
+   "stability": 0.6814266723951463,
+   "rel_error": 0.47702491551948617
+  },
+  {
+   "k": 7,
+   "stability": 0.573247455959699,
+   "rel_error": 0.45442051252426563
+  },
+  {
+   "k": 8,
+   "stability": 0.4785940372156484,
+   "rel_error": 0.4360825288167596
+  },
+  {
+   "k": 9,
+   "stability": 0.6906135436785112,
+   "rel_error": 0.41903641052027674
+  },
+  {
+   "k": 10,
+   "stability": 0.9812798146401305,
+   "rel_error": 0.39921335995157425
+  }
+ ],
+ "folds": 5,
+ "target_alarm_rate": 0.01,
+ "clean_flight_hours": 4.46,
+ "faults": {
+  "prop_damage": {
+   "nmf_signatures": {
+    "auc": 0.7385587332735802,
+    "avg_precision": 0.20795785778556583,
+    "prevalence": 0.07360310699072914,
+    "detection_rate": 0.27450980392156865,
+    "diagnosis_accuracy": 0.5686274509803921,
+    "n_injections": 51
+   },
+   "channel_z": {
+    "auc": 0.85970230893289,
+    "avg_precision": 0.3082335408944558,
+    "prevalence": 0.07360310699072914,
+    "detection_rate": 0.29411764705882354,
+    "diagnosis_accuracy": 0.7254901960784313,
+    "n_injections": 51
+   },
+   "isolation_forest": {
+    "auc": 0.8457033188842195,
+    "avg_precision": 0.23219045472378796,
+    "prevalence": 0.07360310699072914,
+    "detection_rate": 0.0196078431372549,
+    "diagnosis_accuracy": 0.6078431372549019,
+    "n_injections": 51
+   },
+   "pca": {
+    "auc": 0.8712099993813687,
+    "avg_precision": 0.29536586944624615,
+    "prevalence": 0.07360310699072914,
+    "detection_rate": 0.29411764705882354,
+    "diagnosis_accuracy": 0.7450980392156863,
+    "n_injections": 51
+   }
+  },
+  "motor_degradation": {
+   "nmf_signatures": {
+    "auc": 0.6335977550772607,
+    "avg_precision": 0.10215795896807922,
+    "prevalence": 0.07065898271109998,
+    "detection_rate": 0.0784313725490196,
+    "diagnosis_accuracy": 0.29411764705882354,
+    "n_injections": 51
+   },
+   "channel_z": {
+    "auc": 0.693675766393419,
+    "avg_precision": 0.13101504288579552,
+    "prevalence": 0.07065898271109998,
+    "detection_rate": 0.0784313725490196,
+    "diagnosis_accuracy": 0.4117647058823529,
+    "n_injections": 51
+   },
+   "isolation_forest": {
+    "auc": 0.5784956601156092,
+    "avg_precision": 0.08614205150554827,
+    "prevalence": 0.07065898271109998,
+    "detection_rate": 0.0196078431372549,
+    "diagnosis_accuracy": 0.27450980392156865,
+    "n_injections": 51
+   },
+   "pca": {
+    "auc": 0.6282924692955032,
+    "avg_precision": 0.09478870428781859,
+    "prevalence": 0.07065898271109998,
+    "detection_rate": 0.09803921568627451,
+    "diagnosis_accuracy": 0.2549019607843137,
+    "n_injections": 51
+   }
+  },
+  "gnss_degradation": {
+   "nmf_signatures": {
+    "auc": 0.9404597978670026,
+    "avg_precision": 0.6697792557418416,
+    "prevalence": 0.06793743890518084,
+    "detection_rate": 0.8108108108108109,
+    "diagnosis_accuracy": 0.918918918918919,
+    "n_injections": 37
+   },
+   "channel_z": {
+    "auc": 0.9748539920030415,
+    "avg_precision": 0.7845537034662062,
+    "prevalence": 0.06793743890518084,
+    "detection_rate": 0.9459459459459459,
+    "diagnosis_accuracy": 0.9459459459459459,
+    "n_injections": 37
+   },
+   "isolation_forest": {
+    "auc": 0.8466916555900533,
+    "avg_precision": 0.20049089186274768,
+    "prevalence": 0.06793743890518084,
+    "detection_rate": 0.05405405405405406,
+    "diagnosis_accuracy": 0.8918918918918919,
+    "n_injections": 37
+   },
+   "pca": {
+    "auc": 0.9497452378946345,
+    "avg_precision": 0.43739070536462277,
+    "prevalence": 0.06793743890518084,
+    "detection_rate": 0.7837837837837838,
+    "diagnosis_accuracy": 0.9459459459459459,
+    "n_injections": 37
+   }
+  },
+  "battery_sag": {
+   "nmf_signatures": {
+    "auc": 0.9161437608500596,
+    "avg_precision": 0.4433762528172763,
+    "prevalence": 0.0691556001002255,
+    "detection_rate": 0.5686274509803921,
+    "diagnosis_accuracy": 0.8431372549019608,
+    "n_injections": 51
+   },
+   "channel_z": {
+    "auc": 0.9041916583767335,
+    "avg_precision": 0.3781786621468936,
+    "prevalence": 0.0691556001002255,
+    "detection_rate": 0.3333333333333333,
+    "diagnosis_accuracy": 0.7843137254901961,
+    "n_injections": 51
+   },
+   "isolation_forest": {
+    "auc": 0.7736273150857278,
+    "avg_precision": 0.16038308971457488,
+    "prevalence": 0.0691556001002255,
+    "detection_rate": 0.0392156862745098,
+    "diagnosis_accuracy": 0.7843137254901961,
+    "n_injections": 51
+   },
+   "pca": {
+    "auc": 0.7619779475588585,
+    "avg_precision": 0.16181625969846883,
+    "prevalence": 0.0691556001002255,
+    "detection_rate": 0.11764705882352941,
+    "diagnosis_accuracy": 0.5098039215686274,
+    "n_injections": 51
+   }
+  },
+  "control_oscillation": {
+   "nmf_signatures": {
+    "auc": 0.8356006256354356,
+    "avg_precision": 0.231307329437488,
+    "prevalence": 0.06996993234778251,
+    "detection_rate": 0.1568627450980392,
+    "diagnosis_accuracy": 0.8235294117647058,
+    "n_injections": 51
+   },
+   "channel_z": {
+    "auc": 0.8950529660972235,
+    "avg_precision": 0.3699203915479568,
+    "prevalence": 0.06996993234778251,
+    "detection_rate": 0.39215686274509803,
+    "diagnosis_accuracy": 0.8627450980392157,
+    "n_injections": 51
+   },
+   "isolation_forest": {
+    "auc": 0.7497575840568729,
+    "avg_precision": 0.138585914422855,
+    "prevalence": 0.06996993234778251,
+    "detection_rate": 0.0,
+    "diagnosis_accuracy": 0.7843137254901961,
+    "n_injections": 51
+   },
+   "pca": {
+    "auc": 0.8975339872247505,
+    "avg_precision": 0.35932398492729656,
+    "prevalence": 0.06996993234778251,
+    "detection_rate": 0.43137254901960786,
+    "diagnosis_accuracy": 0.9019607843137255,
+    "n_injections": 51
+   }
+  }
+ },
+ "summary": {
+  "nmf_signatures": {
+   "mean_auc": 0.8128721345406676,
+   "mean_detection_rate": 0.37784843667196605,
+   "mean_diagnosis_accuracy": 0.6896661367249604,
+   "alarms_per_clean_hour": 8.7
+  },
+  "channel_z": {
+   "mean_auc": 0.8654953383606616,
+   "mean_detection_rate": 0.40879703232644415,
+   "mean_diagnosis_accuracy": 0.7460519342872284,
+   "alarms_per_clean_hour": 9.0
+  },
+  "isolation_forest": {
+   "mean_auc": 0.7588551067464966,
+   "mean_detection_rate": 0.026497085320614733,
+   "mean_diagnosis_accuracy": 0.6685744568097509,
+   "alarms_per_clean_hour": 2.5
+  },
+  "pca": {
+   "mean_auc": 0.8217519282710232,
+   "mean_detection_rate": 0.3449920508744038,
+   "mean_diagnosis_accuracy": 0.6715421303656598,
+   "alarms_per_clean_hour": 7.8
+  }
+ },
+ "runtime_s": 766.0
+}
