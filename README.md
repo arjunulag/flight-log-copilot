@@ -49,7 +49,7 @@ Limitations: injected faults are cleaner than real ones, 51 flights is a small f
 
 - **Engine:** Python with numpy, scikit-learn, pyulog and FastAPI.
 - **App:** Next.js 16 and React 19, with recharts for the plots.
-- **Agent:** Vercel AI SDK, running Claude or a local Ollama model.
+- **Agent:** Vercel AI SDK, running OpenAI, Claude or a local Ollama model.
 
 ## Running it
 
@@ -60,7 +60,7 @@ pip install -r engine/requirements.txt
 cd engine && python fleet.py fetch && cd ..   # downloads ~2 GB of logs (~15 min)
 
 npm install
-cp .env.example .env.local    # set ANTHROPIC_API_KEY, or use Ollama
+cp .env.example .env.local    # set OPENAI_API_KEY or ANTHROPIC_API_KEY, or use Ollama
 npm run engine                # terminal 1
 npm run dev                   # terminal 2 → http://localhost:3000
 ```
@@ -70,7 +70,7 @@ npm run dev                   # terminal 2 → http://localhost:3000
 The deployment is two Vercel projects:
 
 - **Engine.** Run `bash scripts/deploy-engine.sh`. It bundles the engine code, the extracted flight data and the prebuilt index into the `flight-log-engine` project. The data isn't in git, so it's deployed from a machine that has fetched it. Re-run the script only when the Python changes.
-- **Website.** This repo, imported as a Next.js project. Set `FLIGHT_ENGINE_URL` to the engine's URL, and set `ANTHROPIC_API_KEY` to enable the chat. Without the key, the dashboard still works and the chat says it isn't configured.
+- **Website.** This repo, imported as a Next.js project. Set `FLIGHT_ENGINE_URL` to the engine's URL, and set `OPENAI_API_KEY` (or `ANTHROPIC_API_KEY`) to enable the chat. Without the key, the dashboard still works and the chat says it isn't configured.
 
 ## Data and privacy
 

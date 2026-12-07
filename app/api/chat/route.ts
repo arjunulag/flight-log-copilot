@@ -1,4 +1,5 @@
 import { createAnthropic } from "@ai-sdk/anthropic";
+import { createOpenAI } from "@ai-sdk/openai";
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import {
   convertToModelMessages,
@@ -253,15 +254,24 @@ How to work:
 - Use the current dashboard state below to resolve "this flight", "this event" and "here".`;
 
 function pickModel() {
-  const spec = process.env.COPILOT_MODEL ?? (process.env.ANTHROPIC_API_KEY ? "anthropic/claude-sonnet-5-5" : "ollama/qwen3-flight");
+  const spec =
+    process.env.COPILOT_MODEL ??
+    (process.env.OPENAI_API_KEY
+      ? "openai/gpt-5.4-mini"
+      : process.env.ANTHROPIC_API_KEY
+        ? "anthropic/claude-sonnet-5-5"
+        : "ollama/qwen3-flight");
   if (spec.startsWith("ollama/")) {
     const ollama = createOpenAICompatible({ name: "ollama", baseURL: process.env.OLLAMA_BASE_URL ?? "http://127.0.0.1:11434/v1" });
     return { model: ollama.chatModel(spec.slice("ollama/".length)), local: true };
   }
+  if (spec.startsWith("openai/")) {
+    return { model: createOpenAI()(spec.slice("openai/".length)), local: false };
+  }
   if (spec.startsWith("anthropic/")) {
     return { model: createAnthropic()(spec.slice("anthropic/".length)), local: false };
   }
-  throw new Error(`COPILOT_MODEL must start with ollama/ or anthropic/, got ${spec}`);
+  throw new Error(`COPILOT_MODEL must start with openai/, anthropic/ or ollama/, got ${spec}`);
 }
 
 // "/no_think" switches off the reasoning trace of hybrid Qwen3 models. Thinking-only
@@ -274,9 +284,9 @@ Tool use: call one tool at a time and wait for its result. The chat already show
 
 export async function POST(req: Request) {
   // A hosted deployment cannot reach a local Ollama server, so without a key there is no model.
-  if (process.env.VERCEL && !process.env.ANTHROPIC_API_KEY && !process.env.COPILOT_MODEL) {
+  if (process.env.VERCEL && !process.env.OPENAI_API_KEY && !process.env.ANTHROPIC_API_KEY && !process.env.COPILOT_MODEL) {
     return new Response(
-      "Chat is not enabled on this deployment (it needs an Anthropic API key). The dashboard works fully; " +
+      "Chat is not enabled on this deployment (it needs a model API key). The dashboard works fully; " +
         "to try the copilot, run the project locally with a free local model (see the README).",
       { status: 503, headers: { "content-type": "text/plain" } },
     );

@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.115",
+    "@ai-sdk/openai": "^4.0.130",
     "@ai-sdk/openai-compatible": "^3.0.100",
     "@ai-sdk/react": "^4.0.196",
     "ai": "^7.1.1",
